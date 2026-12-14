@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Monitor de Precios USD / ARS</title>
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body>
+
+  <!-- Encabezado principal + indicador de cotización -->
+  <header class="topbar">
+    <div class="container topbar-content">
+      <div>
+        <h1>Monitor de Precios USD / ARS</h1>
+        <p class="subtitle">Seguimiento de productos, conversión en vivo y márgenes por categoría</p>
+      </div>
+      <div class="dolar-badge">
+        <span>Dólar Oficial Venta:</span>
+        <strong id="valor-dolar">Cargando...</strong>
+      </div>
+    </div>
+  </header>
+
+  <!-- Zona de notificaciones / alertas (éxito o error) -->
+  <div id="notificacion" class="notificacion oculto" role="alert"></div>
+
+  <main class="container">
+
+    <!-- SECCIÓN 1: Buscador en DummyJSON + selector de categoría para guardar -->
+    <section class="panel" aria-labelledby="titulo-buscador">
+      <h2 id="titulo-buscador">Buscar productos para seguir</h2>
+
+      <form id="form-busqueda" class="busqueda-bar">
+        <input
+          type="search"
+          id="input-busqueda"
+          placeholder="Ej: iphone, laptop, perfume..."
+          required
+          autocomplete="off"
+        />
+        <select id="select-categoria" aria-label="Categoría para guardar producto" required>
+          <option value="">Cargando categorías...</option>
+        </select>
+        <button type="submit" id="btn-buscar" class="btn btn-primary">Buscar</button>
+      </form>
+
+      <!-- Grilla donde ui.js pinta los resultados de DummyJSON -->
+      <div id="resultados-busqueda" class="grid-productos"></div>
+    </section>
+
+    <!-- SECCIÓN 2: Productos guardados en MySQL con precios en USD y ARS -->
+    <section class="panel" aria-labelledby="titulo-guardados">
+      <div class="section-header">
+        <h2 id="titulo-guardados">Mis productos guardados</h2>
+        <span id="contador-guardados" class="badge-count">0 productos</span>
+      </div>
+
+      <!-- Grilla donde ui.js pinta los productos de la base de datos -->
+      <div id="lista-guardados" class="grid-productos"></div>
+    </section>
+
+  </main>
+
+  <!-- MODAL 1: Historial de precios de un producto -->
+  <dialog id="modal-historial" class="modal">
+    <div class="modal-header">
+      <h3 id="modal-historial-titulo">Historial de precios</h3>
+      <button type="button" id="btn-cerrar-historial" class="btn-close" aria-label="Cerrar modal">&times;</button>
+    </div>
+    <div id="contenido-historial" class="modal-body"></div>
+  </dialog>
+
+  <!-- MODAL 2: Editar precio USD de un producto guardado -->
+  <dialog id="modal-editar" class="modal">
+    <div class="modal-header">
+      <h3 id="modal-editar-titulo">Actualizar precio en USD</h3>
+      <button type="button" id="btn-cerrar-editar" class="btn-close" aria-label="Cerrar modal">&times;</button>
+    </div>
+    <form id="form-editar-precio" class="modal-body">
+      <input type="hidden" id="editar-producto-id" />
+      <label for="input-nuevo-precio">Nuevo precio (USD):</label>
+      <input
+        type="number"
+        id="input-nuevo-precio"
+        step="0.01"
+        min="0.01"
+        required
+      />
+      <div class="modal-actions">
+        <button type="button" id="btn-cancelar-editar" class="btn btn-secondary">Cancelar</button>
+        <button type="submit" class="btn btn-primary">Guardar nuevo precio</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Punto de entrada JS con soporte ES Modules -->
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
